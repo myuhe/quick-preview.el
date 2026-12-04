@@ -62,11 +62,13 @@
            :session                         
            "org.gnome.NautilusPreviewer"    
            "/org/gnome/NautilusPreviewer"   
-           "org.gnome.NautilusPreviewer"    
+           "org.gnome.NautilusPreviewer2"
            "ShowFile"
            :string (concat (when (file-exists-p filename) "file://") filename)
-           :int32 (string-to-number (frame-parameter nil 'window-id))
-           :boolean t)
+           :string (format "x11:%x"
+                           (string-to-number (frame-parameter nil 'window-id)))
+           :boolean t
+           :string "")
         (error (concat "command not found :"
                        (symbol-name quick-preview-method))))
     (error "file not found")))
